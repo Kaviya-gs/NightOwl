@@ -50,6 +50,9 @@ h1{font-size:1.9rem;background:#e6e3f1;padding:1rem 1.4rem!important;border-radi
 .stApp :is(h1,h2,h3,h4,p,li,label,span,button){color:#000!important;font-weight:500!important}
 [data-testid="stHeader"]{background:#171614!important}
 .stApp [data-testid="stHeader"] *{color:#fff!important;font-weight:800!important}
+.stApp [data-testid="stCode"] *,
+.stApp [data-testid="stElementToolbar"] *{color:#fff!important;font-weight:700!important}
+.stApp [data-testid="stCode"]{background:#242321;border-radius:10px}
 </style>""", unsafe_allow_html=True)
 st.sidebar.markdown("### Zippto Night Owl")
 st.sidebar.caption(f"Night delivery review · {dates[0]:%d %b} to {dates[1]:%d %b %Y}")
