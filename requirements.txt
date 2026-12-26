@@ -1,0 +1,9 @@
+streamlit>=1.46,<2
+pandas>=2.2
+numpy
+plotly>=5,<7
+duckdb>=1.1
+scipy
+statsmodels
+pytest
+reportlab

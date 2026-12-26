@@ -1,0 +1,151 @@
+{
+ "1": {
+  "sql": "SELECT count(*) AS orders FROM o",
+  "rows": [
+   {
+    "orders": 316981
+   }
+  ]
+ },
+ "2": {
+  "sql": "SELECT city, round(sum(gmv-refund),2) AS net_gmv FROM o WHERE since GROUP BY city ORDER BY net_gmv DESC",
+  "rows": [
+   {
+    "city": "Bengaluru",
+    "net_gmv": 32123771.74
+   },
+   {
+    "city": "Mumbai",
+    "net_gmv": 29164027.49
+   },
+   {
+    "city": "Gurugram",
+    "net_gmv": 17017372.66
+   },
+   {
+    "city": "Hyderabad",
+    "net_gmv": 16815852.52
+   }
+  ]
+ },
+ "3": {
+  "sql": "SELECT round(100*avg(night::INT),2) AS night_share_pct FROM o WHERE since",
+  "rows": [
+   {
+    "night_share_pct": 16.89
+   }
+  ]
+ },
+ "4": {
+  "sql": "SELECT period, round(avg(gmv),2) AS aov FROM o WHERE since GROUP BY period",
+  "rows": [
+   {
+    "period": "day",
+    "aov": 575.3
+   },
+   {
+    "period": "night",
+    "aov": 475.08
+   }
+  ]
+ },
+ "5": {
+  "sql": "SELECT period, round(100*avg((delivered_minutes<=promised_minutes)::INT),2) AS on_time_pct FROM o WHERE since AND delivered_minutes IS NOT NULL GROUP BY period",
+  "rows": [
+   {
+    "period": "day",
+    "on_time_pct": 66.58
+   },
+   {
+    "period": "night",
+    "on_time_pct": 80.31
+   }
+  ]
+ },
+ "6": {
+  "sql": "SELECT period, round((sum(margin) - CASE WHEN period='night' THEN (SELECT cost FROM fixed) ELSE 0 END)/count(*),2) AS cm_per_order FROM o WHERE since GROUP BY period",
+  "rows": [
+   {
+    "period": "day",
+    "cm_per_order": 97.17
+   },
+   {
+    "period": "night",
+    "cm_per_order": -21.52
+   }
+  ]
+ },
+ "7": {
+  "sql": "SELECT city, round((sum(margin)-any_value(f.cost))/count(*),2) AS night_cm_per_order FROM o JOIN fixed_city f USING(city) WHERE since AND night GROUP BY city ORDER BY 2",
+  "rows": [
+   {
+    "city": "Hyderabad",
+    "night_cm_per_order": -52.14
+   },
+   {
+    "city": "Gurugram",
+    "night_cm_per_order": -50.65
+   },
+   {
+    "city": "Mumbai",
+    "night_cm_per_order": -9.41
+   },
+   {
+    "city": "Bengaluru",
+    "night_cm_per_order": -1.77
+   }
+  ]
+ },
+ "8": {
+  "sql": "SELECT round(100*avg((n>=2)::INT),2) AS repeat_pct FROM (SELECT customer_id,count(*) n FROM o WHERE since AND night GROUP BY 1)",
+  "rows": [
+   {
+    "repeat_pct": 85.72
+   }
+  ]
+ },
+ "9": {
+  "sql": "SELECT period, round(100*sum(refund)/sum(gmv),3) AS refund_pct FROM o WHERE since GROUP BY period",
+  "rows": [
+   {
+    "period": "day",
+    "refund_pct": 1.81
+   },
+   {
+    "period": "night",
+    "refund_pct": 2.719
+   }
+  ]
+ },
+ "10": {
+  "sql": "SELECT (SELECT count(*) FROM raw) - (SELECT count(*) FROM (SELECT DISTINCT order_id,status FROM raw)) AS duplicates_removed",
+  "rows": [
+   {
+    "duplicates_removed": 3702
+   }
+  ]
+ },
+ "11": {
+  "sql": "SELECT count(*) AS utc_rows FROM raw WHERE created_at LIKE '%Z'",
+  "rows": [
+   {
+    "utc_rows": 102224
+   }
+  ]
+ },
+ "12": {
+  "sql": "SELECT experiment_group, count(*) AS users, sum(coalesce(n,0))/count(*) AS night_orders_per_user FROM e LEFT JOIN\n (SELECT customer_id,count(*) n FROM o WHERE since AND night GROUP BY 1) x USING(customer_id) GROUP BY 1 ORDER BY 1",
+  "rows": [
+   {
+    "experiment_group": "control",
+    "users": 20902,
+    "night_orders_per_user": 0.6501291742416994
+   },
+   {
+    "experiment_group": "free_delivery",
+    "users": 21098,
+    "night_orders_per_user": 0.74670584889563
+   }
+  ]
+ }
+}

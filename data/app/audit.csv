@@ -1,0 +1,6 @@
+issue,rows_before,rows_affected,action,rows_after
+Duplicate rows,340249,3702,Keep one per order_id + status,336547
+Test orders,336547,900,Exclude,335647
+Refund rows,335647,10005,Link to original order,325642
+Cancelled orders,325642,8661,Exclude,316981
+Refunds with no delivered order,10005,0,Reported only,316981
