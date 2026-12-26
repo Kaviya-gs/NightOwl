@@ -14,8 +14,8 @@ h, stores, answers = load()
 
 def show(fig):
     fig.update_layout(template="plotly_white", colorway=["#8f84b8","#d9b27c","#6fa8a0","#c98ba0"],
-                      font=dict(color="#000", weight="bold"),
-                      title_font=dict(size=16, color="#000", weight="bold"), title_y=0.96,
+                      font=dict(color="#000", weight=500),
+                      title_font=dict(size=16, color="#000", weight=500), title_y=0.96,
                       paper_bgcolor="#fff", plot_bgcolor="#fff")
     colors = {"Night":"#8f84b8","Day":"#d9b27c","control":"#94a3b8","free_delivery":"#6fa8a0"}
     for t in fig.data:
@@ -43,13 +43,13 @@ h1{font-size:1.9rem;background:#e6e3f1;padding:1rem 1.4rem!important;border-radi
 [data-testid="stColumn"]:nth-of-type(4n+2) [data-testid="stMetric"]{background:#e1efec}
 [data-testid="stColumn"]:nth-of-type(4n+3) [data-testid="stMetric"]{background:#f5e6ec}
 [data-testid="stColumn"]:nth-of-type(4n+4) [data-testid="stMetric"]{background:#f3ebe0}
-[data-testid="stMetric"] *{color:#000!important;font-weight:700!important}
+[data-testid="stMetric"] *{color:#000!important;font-weight:500!important}
 [data-testid="stPlotlyChart"],[data-testid="stDataFrame"]{background:#fff;border-radius:14px;padding:6px;box-shadow:0 2px 10px rgba(30,27,75,.08)}
 .stDownloadButton button{background:#e9e5f5;border:0}
 [data-testid="stSidebar"] *,
-.stApp :is(h1,h2,h3,h4,p,li,label,span,button){color:#000!important;font-weight:700!important}
-[data-testid="stHeader"]{background:#e6e3f1!important}
-[data-testid="stHeader"] *{color:#000!important}
+.stApp :is(h1,h2,h3,h4,p,li,label,span,button){color:#000!important;font-weight:500!important}
+[data-testid="stHeader"]{background:#171614!important}
+.stApp [data-testid="stHeader"] *{color:#fff!important;font-weight:800!important}
 </style>""", unsafe_allow_html=True)
 st.sidebar.markdown("### Zippto Night Owl")
 st.sidebar.caption(f"Night delivery review · {dates[0]:%d %b} to {dates[1]:%d %b %Y}")
