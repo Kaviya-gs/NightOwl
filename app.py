@@ -3,7 +3,7 @@ from statsmodels.tsa.holtwinters import ExponentialSmoothing
 from reportlab.platypus import SimpleDocTemplate, Paragraph
 from reportlab.lib.styles import getSampleStyleSheet
 import json, pandas as pd, plotly.express as px, streamlit as st
-st.set_page_config(page_title="Zippto Night Owl", layout="wide")
+st.set_page_config(page_title="Zippto Night Owl", layout="wide", initial_sidebar_state="expanded")
 
 @st.cache_data
 def load():
