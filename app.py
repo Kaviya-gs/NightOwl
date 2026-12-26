@@ -13,15 +13,19 @@ def load():
 h, stores, answers = load()
 
 def show(fig):
-    fig.update_layout(template="plotly_white", colorway=["#8f84b8","#d9b27c","#6fa8a0","#c98ba0"], title_font_size=16, title_y=0.96, title_font_color="#1e1b4b", paper_bgcolor="#fff", plot_bgcolor="#fff")
+    fig.update_layout(template="plotly_white", colorway=["#8f84b8","#d9b27c","#6fa8a0","#c98ba0"],
+                      font=dict(color="#000", weight="bold"),
+                      title_font=dict(size=16, color="#000", weight="bold"), title_y=0.96,
+                      paper_bgcolor="#fff", plot_bgcolor="#fff")
     colors = {"Night":"#8f84b8","Day":"#d9b27c","control":"#94a3b8","free_delivery":"#6fa8a0"}
     for t in fig.data:
         if t.name in colors:
             t.update(marker_color=colors[t.name])
             if t.type == "scatter": t.update(line_color=colors[t.name])
     fig.update_layout(margin=dict(l=10,r=10,t=90,b=10), legend=dict(orientation="h",y=1.02,yanchor="bottom",title=None))
-    fig.update_xaxes(automargin=True); fig.update_yaxes(automargin=True)
-    st.plotly_chart(fig, width="stretch")
+    fig.update_xaxes(automargin=True, tickfont_color="#000", title_font_color="#000")
+    fig.update_yaxes(automargin=True, tickfont_color="#000", title_font_color="#000")
+    st.plotly_chart(fig, width="stretch", theme=None)
 
 def csv(df, name): st.download_button(f"Download {name} CSV", df.to_csv(index=False), f"{name}.csv", key=name)
 def table(df, name): st.dataframe(df, hide_index=True, width="stretch"); csv(df, name)
@@ -33,15 +37,17 @@ f = h[h.date >= dates[0]]
 st.markdown("""<style>
 .stApp{background:#f7f6fb}
 .block-container{max-width:1200px;padding-top:3.5rem}
-h1{font-size:1.9rem;color:#2f2a4a!important;background:#e6e3f1;padding:1rem 1.4rem!important;border-radius:14px}
+h1{font-size:1.9rem;background:#e6e3f1;padding:1rem 1.4rem!important;border-radius:14px}
 [data-testid="stSidebar"]{background:#e6e3f1}
 [data-testid="stMetric"]{background:#e9e5f5;border:0;border-radius:14px;box-shadow:0 2px 8px rgba(47,42,74,.07)}
 [data-testid="stColumn"]:nth-of-type(4n+2) [data-testid="stMetric"]{background:#e1efec}
 [data-testid="stColumn"]:nth-of-type(4n+3) [data-testid="stMetric"]{background:#f5e6ec}
 [data-testid="stColumn"]:nth-of-type(4n+4) [data-testid="stMetric"]{background:#f3ebe0}
-[data-testid="stMetric"] *{color:#2f2a4a!important}
+[data-testid="stMetric"] *{color:#000!important;font-weight:700!important}
 [data-testid="stPlotlyChart"],[data-testid="stDataFrame"]{background:#fff;border-radius:14px;padding:6px;box-shadow:0 2px 10px rgba(30,27,75,.08)}
-.stDownloadButton button{background:#e9e5f5;color:#2f2a4a;border:0}
+.stDownloadButton button{background:#e9e5f5;border:0}
+[data-testid="stSidebar"] *,
+.stApp :is(h1,h2,h3,h4,p,li,label,span,button){color:#000!important;font-weight:700!important}
 </style>""", unsafe_allow_html=True)
 st.sidebar.markdown("### Zippto Night Owl")
 st.sidebar.caption(f"Night delivery review · {dates[0]:%d %b} to {dates[1]:%d %b %Y}")
